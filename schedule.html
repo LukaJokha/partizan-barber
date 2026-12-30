@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Schedule, Partizan demo</title>
+    <meta name="description" content="The day view for the Partizan booking demo.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#741321">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/schedule.css">
+    <script type="module" src="js/schedule.js"></script>
+  </head>
+  <body class="schedule">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <div class="wrap">
+        <a class="wordmark" href="index.html">Partizan</a>
+        <p><strong>Demo schedule.</strong> These bookings exist in this browser only.</p>
+        <a href="index.html#book">Booking page</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="day-head">
+        <h1 id="day-title" aria-live="polite">Schedule</h1>
+        <div class="day-nav">
+          <button class="button-quiet" type="button" id="day-prev" aria-label="Previous day">&larr;</button>
+          <button class="button-quiet" type="button" id="day-today">Today</button>
+          <button class="button-quiet" type="button" id="day-next" aria-label="Next day">&rarr;</button>
+          <label for="day-input" class="visually-hidden">Show date</label>
+          <input id="day-input" type="date">
+        </div>
+      </div>
+      <p class="alert" id="alert" role="alert"></p>
+      <p class="visually-hidden" id="status" role="status"></p>
+      <nav class="busy" id="busy" aria-label="Days with bookings" hidden></nav>
+
+      <div class="desk">
+        <div class="board" id="board"></div>
+
+        <form class="phone-form" id="phone-form" novalidate aria-labelledby="phone-title">
+          <h2 id="phone-title">Add a phone booking</h2>
+          <p id="phone-day"></p>
+          <div class="field"><label for="p-barber">Barber</label><select id="p-barber"></select></div>
+          <div class="field"><label for="p-service">Service</label><select id="p-service"></select></div>
+          <div class="field">
+            <label for="p-time">Time</label>
+            <select id="p-time" aria-describedby="p-time-error"></select>
+            <p class="field-error" id="p-time-error"></p>
+          </div>
+          <div class="field">
+            <label for="p-name">Customer name</label>
+            <input id="p-name" autocomplete="off" aria-describedby="p-name-error">
+            <p class="field-error" id="p-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="p-phone">Phone</label>
+            <input id="p-phone" type="tel" autocomplete="off" aria-describedby="p-phone-error">
+            <p class="field-error" id="p-phone-error"></p>
+          </div>
+          <div class="field"><label for="p-notes">Notes <span>(optional)</span></label><input id="p-notes" autocomplete="off" maxlength="300"></div>
+          <button class="button" type="submit">Add booking</button>
+        </form>
+      </div>
+      <noscript><p>The schedule needs JavaScript.</p></noscript>
+    </main>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Delete booking?</h2>
+        <p id="confirm-text"></p>
+        <div class="actions">
+          <button class="button" value="delete">Delete booking</button>
+          <button class="button-quiet" value="cancel" autofocus>Keep it</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

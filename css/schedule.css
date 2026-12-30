@@ -1,0 +1,60 @@
+.schedule { background: var(--paper); color: var(--ink); }
+.schedule .button { background: var(--oxblood); color: var(--paper); }
+.schedule .button:hover { background: var(--ink); }
+
+.bar { background: var(--oxblood); color: var(--paper); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; min-height: 4rem; padding-block: 0.5rem; }
+.bar a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.bar p { margin-right: auto; }
+.wordmark { font: 400 2.5rem / 1 var(--poster); text-transform: uppercase; text-decoration: none; }
+
+.schedule main { padding-block: clamp(1.5rem, 3vw, 2.5rem) 5rem; }
+.day-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: 1.5rem; }
+.day-head h1 { font-size: clamp(3.5rem, 7.5vw, 6.5rem); color: var(--oxblood); line-height: 0.82; }
+.day-nav { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.day-nav .button-quiet { padding-inline: 1rem; }
+.day-nav input { min-height: 3rem; padding: 0.5rem 0.75rem; border: 2px solid var(--ink); background: #fbf4ea; }
+.busy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin-bottom: 1rem; }
+.busy button { min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; }
+.busy button[aria-pressed="true"] { font-weight: 700; color: var(--oxblood); text-decoration-thickness: 3px; }
+
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+/* One shared set of rows, so 14:00 lines up across all three barbers */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(12, auto); column-gap: 1rem; border-top: 4px solid var(--ink); }
+.column { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+.column h2 { padding-block: 0.875rem; font-size: 2rem; line-height: 1; }
+.column ol { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
+.column li { display: grid; border-top: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.free, .past { display: flex; align-self: start; justify-content: space-between; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; border: 0; background: none; text-align: left; font-variant-numeric: tabular-nums; }
+.free:hover { background: var(--paper-shade); }
+.free span { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.past { color: #6d5650; }
+.booking { padding: 0.75rem 0.625rem; background: var(--oxblood); color: var(--paper); overflow-wrap: anywhere; }
+.booking h3 { font-size: 1.625rem; line-height: 1; }
+.booking p { font-size: 0.9375rem; line-height: 1.4; }
+.booking .notes { margin-top: 0.375rem; font-style: italic; }
+.booking.completed { background: var(--paper-shade); color: var(--ink); }
+.booking .tools { display: flex; flex-wrap: wrap; gap: 0 1rem; margin-bottom: -0.5rem; }
+.booking .tools button { min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: 0.9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+
+.phone-form { padding: 1.25rem; background: var(--paper-shade); }
+.phone-form h2 { margin-bottom: 0.5rem; font-size: 2.25rem; }
+.phone-form .field { margin-top: 0.875rem; }
+.phone-form .button { width: 100%; margin-top: 1.25rem; }
+
+dialog { max-width: 28rem; padding: 2rem; border: 0; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(22 8 10 / 0.7); }
+dialog h2 { margin-bottom: 1rem; font-size: 3rem; }
+
+@media (max-width: 1099px) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .board { display: block; border: 0; }
+  .column { display: block; border-top: 4px solid var(--ink); }
+  .column + .column { margin-top: 1.5rem; }
+  .column ol { display: block; }
+  .bar .wrap { gap: 0 1rem; }
+  .bar p { order: 3; width: 100%; padding-bottom: 0.25rem; }
+  .bar .wordmark { margin-right: auto; }
+}
